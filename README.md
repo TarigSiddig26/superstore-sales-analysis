@@ -46,8 +46,7 @@ Profit margin by region (Profit / Sales):
 - Margin is calculated as total Profit divided by total Sales for each region. It is not the sum of row-level ratios, which gives meaningless numbers.
 - Some rows have negative profit. These are real loss-making orders, mostly with high discounts (for example 80%). I kept them because they are part of the story, not errors.
 
-![profit margin by region]
-(profit-margin-by-region.png)
+![profit margin by region](profit-margin-by-region.png)
 
 ## Finding: why 2015 sales were lower than 2014
 
