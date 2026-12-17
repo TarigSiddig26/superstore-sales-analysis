@@ -22,31 +22,48 @@ An Excel project on a retail sales dataset. I cleaned the data, built KPIs and a
    - Order Date had 5,951 cells stored as text. I converted them to real dates (day/month/year) with Text to Columns.
    - Checked that Ship Date is never before Order Date.
    - Cleaned text columns (Region, Category, Segment) with `TRIM` and `PROPER`, then checked the unique values.
-2. **Built KPIs** (9 in total, including Total Sales, Total Profit, Profit Margin, Order Count, Average Order Value, Average Discount, Total Quantity, Average Items per Order, Average Profit per Order).
-3. **Built a dashboard with PivotTables and Pivot Charts**: sales, profit and profit margin by region, and sales by quarter.
+2. **Built KPIs** (10 in total: Total Sales, Total Profit, Profit Margin, Order Count, Customer Count, Average Order Value, Average Discount, Total Quantity, Average Items per Order, Average Profit per Order).
+
+Analyzed profit by discount level.
+Analyzed profit by sub-category.
 
 ## Key results
 
 | KPI | Value |
-|---|---|
-| Total Sales | 2,296,919 |
-| Total Profit | 286,409 |
+| --- | --- |
+| Total Sales | 2,296,919.49 |
+| Total Profit | 286,409.08 |
 | Profit Margin | 12.47% |
+| Order Count | 5,009 |
+| Customer Count | 793 |
+| Average Order Value | 458.56 |
+| Average Discount | 15.62% |
+| Total Quantity | 37,871 |
+| Average Items per Order | 7.56 |
+| Average Profit per Order | 57.18 |
 
-Profit margin by region (Profit / Sales):
 
-| Region | Margin |
-|---|---|
-| West | 14.94% |
-| East | 13.49% |
-| South | 11.93% |
-| Central | 7.92% |
+## Discount vs profit
 
-- West has the highest sales and profit. Central has the lowest margin.
-- Margin is calculated as total Profit divided by total Sales for each region. It is not the sum of row-level ratios, which gives meaningless numbers.
-- Some rows have negative profit. These are real loss-making orders, mostly with high discounts (for example 80%). I kept them because they are part of the story, not errors.
+I grouped all rows by discount level and summed sales and profit for each level.
 
-![profit margin by region](profit-margin-by-region.png)
+- Profit is positive from 0% to 20% discount. From 30% and up, every discount level loses money, with no exception.
+- Orders with no discount make 320,988 profit, more than the company total of 286,409. They pay for all the losses from discounted orders.
+- Discounts of 30% and more destroy 135,364 of profit in total.
+- At 70% discount the loss is about 99% of sales. At 80% it is 180%.
+
+![Profit by Discount](profit-by-discount.png)
+
+## Sub-category analysis
+
+I summed profit by sub-category and sorted from smallest to biggest. Three sub-categories lose money:
+
+- Tables: -17,725 (the worst by far)
+- Bookcases: -3,473
+- Supplies: -1,189
+
+The other 14 sub-categories are all profitable. Machines is positive on the full data (+3,385), so the big March 2014 loss was driven by the 50% discount, not by the product itself.
+
 
 ## Finding: why 2015 sales were lower than 2014
 
@@ -63,9 +80,9 @@ Q4 is the highest sales quarter in every year of the data (for example 280,054 i
 
 ## Next steps
 
-- Sub-category analysis (which sub-categories lose money).
-- Discount vs profit analysis.
+Analyze profit by customer segment.
 
-## Author
+
+## Author   
 
 Tarig Siddig | Computer Science graduate, aspiring data analyst
