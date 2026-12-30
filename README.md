@@ -78,10 +78,19 @@ The other 14 sub-categories are all profitable. Machines is positive on the full
 
 Q4 is the highest sales quarter in every year of the data (for example 280,054 in 2017).
 
+
+
+## SQL Analysis (MariaDB)
+
+I loaded the same dataset into MariaDB and analyzed it with SQL ([superstore_queries.sql](superstore_queries.sql)). The SQL table keeps all 9,994 rows (1 duplicate was removed in the Excel work), so totals differ slightly.
+
+- West has the highest profit margin (14.94%) and Central the lowest (7.92%).
+- Three sub-categories lose money: Tables, Bookcases and Supplies.
+- Tables are profitable with no discount, but lose money at every discount level from 20% up.
+
 ## Next steps
 
 Analyze profit by customer segment.
-
 
 ## Author   
 
